@@ -282,6 +282,36 @@ footer { background: var(--ink); color: rgba(250, 246, 238, .75); padding: 56px 
   .meta { justify-content: center; text-align: left; }
 }
 
+/* ===== Blog ===== */
+.blog-hero { background: var(--ink); padding: 72px 0; }
+.blog-hero .wrap { max-width: 760px; }
+.breadcrumb { font-size: .85rem; margin-bottom: 1.2em; }
+.breadcrumb a { color: inherit; opacity: .75; }
+.breadcrumb a:hover { opacity: 1; }
+.on-dark .breadcrumb a { color: var(--cream); }
+
+.blog-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.post-card {
+  display: block; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 32px; box-shadow: var(--shadow); transition: transform .15s ease;
+}
+.post-card:hover { transform: translateY(-2px); }
+.post-card h3 { font-size: 1.4rem; margin-bottom: .4em; }
+.post-card p { margin-bottom: 0; }
+.post-card .read-more { display: inline-block; margin-top: .8em; font-weight: 500; color: var(--accent); }
+
+.article-wrap { max-width: 700px; margin: 0 auto; padding: 70px 24px; }
+.article-wrap h2 { font-size: 1.4rem; margin-top: 1.6em; }
+.article-wrap h2:first-of-type { margin-top: 0; }
+.article-wrap ul { padding-left: 1.2em; }
+.article-wrap li { color: var(--ink-soft); margin-bottom: .5em; }
+.callout {
+  background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 20px 24px; margin: 2em 0;
+}
+.callout p { margin-bottom: 0; }
+.article-cta { text-align: center; margin-top: 3em; padding-top: 2.5em; border-top: 1px solid var(--line); }
+
 @media (max-width: 760px) {
   #siteNav { position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); padding: 10px 24px 20px; display: none; }
   #siteNav.open { display: block; }
@@ -296,4 +326,6 @@ footer { background: var(--ink); color: rgba(250, 246, 238, .75); padding: 56px 
   .booking-form { padding: 26px; }
   .hero-logo img { width: 110px; }
   .hero-photo-wrap { padding: 0 16px 48px; }
+  .post-card { padding: 22px; }
+  .article-wrap { padding: 50px 20px; }
 }
