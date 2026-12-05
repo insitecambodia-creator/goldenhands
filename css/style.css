@@ -107,6 +107,12 @@ section { padding: 90px 0; position: relative; }
 .burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; background: none; border: none; cursor: pointer; }
 .burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; }
 
+.lang-switch { display: flex; gap: 6px; align-items: center; font-size: .8rem; letter-spacing: .03em; }
+.lang-switch a, .lang-switch span { padding: 2px 4px; color: var(--ink-soft); }
+.lang-switch a:hover { color: var(--accent); }
+.lang-switch .current { color: var(--ink); font-weight: 600; }
+.lang-switch .sep { color: var(--line); }
+
 /* ===== Hero ===== */
 .hero { background: var(--ink); padding: 64px 0 0; overflow: hidden; }
 .hero-watermark { position: absolute; top: -6%; right: -4%; width: 34%; max-width: 380px; aspect-ratio: 1 / .62; object-fit: cover; object-position: top; opacity: .07; pointer-events: none; z-index: 0; }

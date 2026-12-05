@@ -5,6 +5,31 @@
 // instead of trying to send anywhere.
 var N8N_WEBHOOK_URL = 'https://n8n.srv873866.hstgr.cloud/webhook/21e3ebeb-3ec7-41d2-814e-a03a1d2a4f2a';
 
+// Booking form status messages, by page language (document.documentElement.lang)
+var BOOKING_MESSAGES = {
+  en: {
+    pastDate: 'We can\'t take same-day or back-dated bookings online — please choose a date from tomorrow onward, or call us at +855 12 847 747 for same-day requests.',
+    notConnected: 'Online booking isn\'t connected yet — please call or WhatsApp us at +855 12 847 747 to book.',
+    sending: 'Sending your request…',
+    success: 'Thank you! Your booking request has been sent — we\'ll confirm by phone or WhatsApp shortly.',
+    error: 'Something went wrong sending your request. Please call or WhatsApp us at +855 12 847 747 to book directly.'
+  },
+  fr: {
+    pastDate: 'Nous ne pouvons pas prendre de réservation en ligne le jour même ou pour une date passée — merci de choisir une date à partir de demain, ou appelez-nous au +855 12 847 747 pour une demande le jour même.',
+    notConnected: 'La réservation en ligne n\'est pas encore connectée — merci de nous appeler ou nous écrire sur WhatsApp au +855 12 847 747 pour réserver.',
+    sending: 'Envoi de votre demande…',
+    success: 'Merci ! Votre demande de réservation a été envoyée — nous confirmerons par téléphone ou WhatsApp sous peu.',
+    error: 'Un problème est survenu lors de l\'envoi de votre demande. Merci de nous appeler ou nous écrire sur WhatsApp au +855 12 847 747 pour réserver directement.'
+  },
+  it: {
+    pastDate: 'Non possiamo accettare prenotazioni online in giornata o per una data passata — scegli una data a partire da domani, oppure chiamaci al +855 12 847 747 per richieste last minute.',
+    notConnected: 'La prenotazione online non è ancora collegata — chiamaci o scrivici su WhatsApp al +855 12 847 747 per prenotare.',
+    sending: 'Invio della tua richiesta…',
+    success: 'Grazie! La tua richiesta di prenotazione è stata inviata — confermeremo a breve per telefono o WhatsApp.',
+    error: 'Si è verificato un problema nell\'invio della richiesta. Chiamaci o scrivici su WhatsApp al +855 12 847 747 per prenotare direttamente.'
+  }
+};
+
 document.addEventListener('DOMContentLoaded', function () {
   // Mobile nav toggle
   var burger = document.getElementById('burger');
@@ -86,27 +111,31 @@ document.addEventListener('DOMContentLoaded', function () {
   var bookingForm = document.getElementById('bookingForm');
   var bookingStatus = document.getElementById('bookingStatus');
   if (bookingForm && bookingStatus) {
+    var pageLang = (document.documentElement.lang || 'en').slice(0, 2);
+    var msg = BOOKING_MESSAGES[pageLang] || BOOKING_MESSAGES.en;
+
     bookingForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
       if (bookingDate && bookingDate.value && minBookingDate && bookingDate.value < minBookingDate) {
-        setStatus('error', 'We can\'t take same-day or back-dated bookings online — please choose a date from tomorrow onward, or call us at +855 12 847 747 for same-day requests.');
+        setStatus('error', msg.pastDate);
         bookingDate.focus();
         return;
       }
 
       if (!N8N_WEBHOOK_URL || N8N_WEBHOOK_URL.indexOf('REPLACE_WITH') === 0) {
-        setStatus('error', 'Online booking isn\'t connected yet — please call or WhatsApp us at +855 12 847 747 to book.');
+        setStatus('error', msg.notConnected);
         return;
       }
 
       var submitBtn = bookingForm.querySelector('button[type="submit"]');
       var data = Object.fromEntries(new FormData(bookingForm).entries());
       data.source = 'goldenhands-website';
+      data.pageLanguage = pageLang;
       data.submittedAt = new Date().toISOString();
 
       submitBtn.disabled = true;
-      setStatus('pending', 'Sending your request…');
+      setStatus('pending', msg.sending);
 
       fetch(N8N_WEBHOOK_URL, {
         method: 'POST',
@@ -115,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function () {
       })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed with status ' + res.status);
-          setStatus('success', 'Thank you! Your booking request has been sent — we\'ll confirm by phone or WhatsApp shortly.');
+          setStatus('success', msg.success);
 
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
@@ -129,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
           bookingForm.reset();
         })
         .catch(function () {
-          setStatus('error', 'Something went wrong sending your request. Please call or WhatsApp us at +855 12 847 747 to book directly.');
+          setStatus('error', msg.error);
         })
         .finally(function () {
           submitBtn.disabled = false;
