@@ -30,7 +30,84 @@ var BOOKING_MESSAGES = {
   }
 };
 
+// Treatment menu, by page language — mirrors the Treatment menu on the page.
+var TREATMENT_GROUPS = {
+  en: {
+    groups: [
+      ['Massage & Spa', ['Traditional Khmer Massage', 'Khmer Yoga Massage', 'Traditional Khmer Oil Massage', 'Back & Shoulder Oil Massage', 'Aroma Massage & Face', 'Aromatherapy Oil Massage', 'Deep Tissue Massage', 'Apsara Four Hands Massage', 'Aloe Vera Cream Massage', 'Warm Oil Massage', 'Hot Stone Massage', 'Head Massage', 'Foot Relaxation Massage', 'Foot & Back Relaxation Massage', 'Full Legs Relaxation Massage']],
+      ['Face & Body', ['Facial Massage', 'Traditional Khmer Body Scrub', 'Aroma Salt Body Scrub', 'Manicure Treatment', 'Pedicure Treatment', 'Foot SPA Treatment']],
+      ['Waxing', ['Waxing (ask in person for area)']],
+      ['Combo Packages', ['Combo Package — $52', 'Combo Package — $56']]
+    ],
+    extra: 'Not sure yet'
+  },
+  fr: {
+    groups: [
+      ['Massage & Spa', ['Massage Traditionnel Khmer', 'Massage Khmer Yoga', "Massage à l'Huile Khmer Traditionnel", 'Massage à l\'Huile Dos & Épaules', 'Massage Aromatique & Visage', "Massage à l'Huile Aromathérapie", 'Massage en Profondeur', 'Apsara Four Hands Massage', "Massage à la Crème d'Aloe Vera", "Massage à l'Huile Chaude", 'Massage aux Pierres Chaudes', 'Massage de la Tête', 'Massage Relaxant des Pieds', 'Massage Relaxant Pieds & Dos', 'Massage Relaxant des Jambes Complètes']],
+      ['Visage & Corps', ['Massage du Visage', 'Gommage Corporel Khmer Traditionnel', 'Gommage Corporel au Sel Aromatique', 'Manucure', 'Pédicure', 'Soin SPA des Pieds']],
+      ['Épilation', ['Épilation (demandez en personne pour la zone)']],
+      ['Forfaits Combinés', ['Forfait Combiné — $52', 'Forfait Combiné — $56']]
+    ],
+    extra: 'Pas encore sûr(e)'
+  },
+  it: {
+    groups: [
+      ['Massaggio e Spa', ['Massaggio Tradizionale Khmer', 'Massaggio Khmer Yoga', "Massaggio all'Olio Khmer Tradizionale", "Massaggio all'Olio Schiena e Spalle", 'Massaggio Aromatico e Viso', "Massaggio all'Olio Aromaterapia", 'Massaggio Profondo', 'Apsara Four Hands Massage', 'Massaggio alla Crema di Aloe Vera', "Massaggio all'Olio Caldo", 'Massaggio con Pietre Calde', 'Massaggio alla Testa', 'Massaggio Rilassante ai Piedi', 'Massaggio Rilassante Piedi e Schiena', 'Massaggio Rilassante Gambe Complete']],
+      ['Viso e Corpo', ['Massaggio al Viso', 'Scrub Corpo Khmer Tradizionale', 'Scrub Corpo al Sale Aromatico', 'Manicure', 'Pedicure', 'Trattamento SPA Piedi']],
+      ['Depilazione', ['Depilazione (chiedi di persona per la zona)']],
+      ['Pacchetti Combinati', ['Pacchetto Combinato — $52', 'Pacchetto Combinato — $56']]
+    ],
+    extra: 'Non ancora sicuro/a'
+  }
+};
+
+// All therapists are female — labels below are deliberately feminine (FR/IT).
+var THERAPISTS = ['Chanmey', 'Somnang', 'Kunthea', 'Kanha', 'Muy', 'Lisa', 'Neang', 'Rath'];
+
+var GUEST_FIELD_UI = {
+  en: { guestLabel: 'Guest', treatmentLabel: 'Treatment', therapistLabel: 'Preferred Therapist', noPreference: 'No preference', note: 'Therapist choice is subject to availability — we\'ll confirm by phone or WhatsApp. For groups larger than 6, please call us directly.' },
+  fr: { guestLabel: 'Personne', treatmentLabel: 'Soin', therapistLabel: 'Thérapeute Préférée', noPreference: 'Sans préférence', note: 'Le choix de la thérapeute dépend de sa disponibilité — nous confirmerons par téléphone ou WhatsApp. Pour un groupe de plus de 6 personnes, merci de nous appeler directement.' },
+  it: { guestLabel: 'Persona', treatmentLabel: 'Trattamento', therapistLabel: 'Terapista Preferita', noPreference: 'Nessuna preferenza', note: 'La scelta della terapista dipende dalla disponibilità — confermeremo per telefono o WhatsApp. Per un gruppo di più di 6 persone, chiamaci direttamente.' }
+};
+
+function buildTreatmentOptionsHtml(lang, selected) {
+  var data = TREATMENT_GROUPS[lang] || TREATMENT_GROUPS.en;
+  var html = '';
+  data.groups.forEach(function (group) {
+    html += '<optgroup label="' + group[0] + '">';
+    group[1].forEach(function (opt) {
+      html += '<option' + (opt === selected ? ' selected' : '') + '>' + opt + '</option>';
+    });
+    html += '</optgroup>';
+  });
+  html += '<option' + (data.extra === selected ? ' selected' : '') + '>' + data.extra + '</option>';
+  return html;
+}
+
+function buildTherapistOptionsHtml(lang, selected) {
+  var ui = GUEST_FIELD_UI[lang] || GUEST_FIELD_UI.en;
+  var html = '<option value=""' + (!selected ? ' selected' : '') + '>' + ui.noPreference + '</option>';
+  THERAPISTS.forEach(function (name) {
+    html += '<option' + (name === selected ? ' selected' : '') + '>' + name + '</option>';
+  });
+  return html;
+}
+
+function buildGuestBlockHtml(lang, index, selectedTreatment, selectedTherapist) {
+  var ui = GUEST_FIELD_UI[lang] || GUEST_FIELD_UI.en;
+  return '<div class="guest-block">' +
+    '<p class="guest-block-title">' + ui.guestLabel + ' ' + index + '</p>' +
+    '<div class="form-row">' +
+    '<label>' + ui.treatmentLabel + '<select name="treatment_' + index + '">' + buildTreatmentOptionsHtml(lang, selectedTreatment) + '</select></label>' +
+    '<label>' + ui.therapistLabel + '<select name="therapist_' + index + '">' + buildTherapistOptionsHtml(lang, selectedTherapist) + '</select></label>' +
+    '</div>' +
+    '</div>';
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+  var pageLang = (document.documentElement.lang || 'en').slice(0, 2);
+  if (!GUEST_FIELD_UI[pageLang]) pageLang = 'en';
+
   // Mobile nav toggle
   var burger = document.getElementById('burger');
   var nav = document.getElementById('siteNav');
@@ -107,11 +184,40 @@ document.addEventListener('DOMContentLoaded', function () {
     return y + '-' + m + '-' + day;
   }
 
+  // Booking form: one treatment + therapist choice per guest
+  var guestCountSelect = document.getElementById('guestCount');
+  var guestFieldsContainer = document.getElementById('guestFields');
+
+  function renderGuestFields() {
+    var count = parseInt(guestCountSelect.value, 10) || 1;
+
+    var existing = [];
+    guestFieldsContainer.querySelectorAll('.guest-block').forEach(function (block) {
+      var tSel = block.querySelector('select[name^="treatment_"]');
+      var thSel = block.querySelector('select[name^="therapist_"]');
+      existing.push({
+        treatment: tSel ? tSel.value : '',
+        therapist: thSel ? thSel.value : ''
+      });
+    });
+
+    var html = '';
+    for (var i = 1; i <= count; i++) {
+      var prev = existing[i - 1] || {};
+      html += buildGuestBlockHtml(pageLang, i, prev.treatment, prev.therapist);
+    }
+    guestFieldsContainer.innerHTML = html;
+  }
+
+  if (guestCountSelect && guestFieldsContainer) {
+    renderGuestFields();
+    guestCountSelect.addEventListener('change', renderGuestFields);
+  }
+
   // Booking form -> n8n webhook
   var bookingForm = document.getElementById('bookingForm');
   var bookingStatus = document.getElementById('bookingStatus');
   if (bookingForm && bookingStatus) {
-    var pageLang = (document.documentElement.lang || 'en').slice(0, 2);
     var msg = BOOKING_MESSAGES[pageLang] || BOOKING_MESSAGES.en;
 
     bookingForm.addEventListener('submit', function (e) {
@@ -146,16 +252,26 @@ document.addEventListener('DOMContentLoaded', function () {
           if (!res.ok) throw new Error('Request failed with status ' + res.status);
           setStatus('success', msg.success);
 
+          var guestCount = parseInt(data.guests, 10) || 1;
+          var treatments = [];
+          var therapists = [];
+          for (var gi = 1; gi <= guestCount; gi++) {
+            if (data['treatment_' + gi]) treatments.push(data['treatment_' + gi]);
+            if (data['therapist_' + gi]) therapists.push(data['therapist_' + gi]);
+          }
+
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: 'booking_request',
-            booking_treatment: data.treatment,
+            booking_treatment: treatments.join(', '),
+            booking_therapist: therapists.join(', '),
             booking_guests: data.guests,
             booking_date: data.date,
             booking_time: data.time
           });
 
           bookingForm.reset();
+          if (guestCountSelect && guestFieldsContainer) renderGuestFields();
         })
         .catch(function () {
           setStatus('error', msg.error);

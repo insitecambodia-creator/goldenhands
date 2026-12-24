@@ -250,6 +250,14 @@ section { padding: 90px 0; position: relative; }
 .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(86, 110, 110, .15);
 }
+.guest-fields { display: flex; flex-direction: column; gap: 14px; }
+.guest-block {
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px; background: rgba(58, 75, 75, .03);
+}
+.guest-block-title { font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+.guest-block .form-row { gap: 14px; }
+.guest-note { font-size: .78rem; color: var(--ink-soft); margin: -4px 0 0; }
 .booking-form button { align-self: flex-start; }
 .form-status { font-size: .88rem; font-weight: 500; min-height: 1.3em; margin: 0; }
 .form-status.success { color: #2f7a4a; }
