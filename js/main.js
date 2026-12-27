@@ -11,23 +11,27 @@ var BOOKING_MESSAGES = {
     pastDate: 'We can\'t take same-day or back-dated bookings online — please choose a date from tomorrow onward, or call us at +855 12 847 747 for same-day requests.',
     notConnected: 'Online booking isn\'t connected yet — please call or WhatsApp us at +855 12 847 747 to book.',
     sending: 'Sending your request…',
-    success: 'Thank you! Your booking request has been sent — we\'ll confirm by phone or WhatsApp shortly.',
     error: 'Something went wrong sending your request. Please call or WhatsApp us at +855 12 847 747 to book directly.'
   },
   fr: {
     pastDate: 'Nous ne pouvons pas prendre de réservation en ligne le jour même ou pour une date passée — merci de choisir une date à partir de demain, ou appelez-nous au +855 12 847 747 pour une demande le jour même.',
     notConnected: 'La réservation en ligne n\'est pas encore connectée — merci de nous appeler ou nous écrire sur WhatsApp au +855 12 847 747 pour réserver.',
     sending: 'Envoi de votre demande…',
-    success: 'Merci ! Votre demande de réservation a été envoyée — nous confirmerons par téléphone ou WhatsApp sous peu.',
     error: 'Un problème est survenu lors de l\'envoi de votre demande. Merci de nous appeler ou nous écrire sur WhatsApp au +855 12 847 747 pour réserver directement.'
   },
   it: {
     pastDate: 'Non possiamo accettare prenotazioni online in giornata o per una data passata — scegli una data a partire da domani, oppure chiamaci al +855 12 847 747 per richieste last minute.',
     notConnected: 'La prenotazione online non è ancora collegata — chiamaci o scrivici su WhatsApp al +855 12 847 747 per prenotare.',
     sending: 'Invio della tua richiesta…',
-    success: 'Grazie! La tua richiesta di prenotazione è stata inviata — confermeremo a breve per telefono o WhatsApp.',
     error: 'Si è verificato un problema nell\'invio della richiesta. Chiamaci o scrivici su WhatsApp al +855 12 847 747 per prenotare direttamente.'
   }
+};
+
+// Where to send visitors after a successful booking, by page language.
+var THANK_YOU_URLS = {
+  en: '/thank-you/',
+  fr: '/fr/merci/',
+  it: '/it/grazie/'
 };
 
 // Treatment menu, by page language — mirrors the Treatment menu on the page.
@@ -250,7 +254,6 @@ document.addEventListener('DOMContentLoaded', function () {
       })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed with status ' + res.status);
-          setStatus('success', msg.success);
 
           var guestCount = parseInt(data.guests, 10) || 1;
           var treatments = [];
@@ -270,8 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
             booking_time: data.time
           });
 
-          bookingForm.reset();
-          if (guestCountSelect && guestFieldsContainer) renderGuestFields();
+          window.location.href = THANK_YOU_URLS[pageLang] || THANK_YOU_URLS.en;
         })
         .catch(function () {
           setStatus('error', msg.error);
