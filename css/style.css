@@ -215,6 +215,13 @@ section { padding: 90px 0; position: relative; }
 .why-card svg { width: 40px; height: 40px; color: var(--accent); margin: 0 auto 18px; stroke: currentColor; }
 .why-card p { font-size: .92rem; }
 
+/* ===== Testimonials ===== */
+.testimonial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.testimonial-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.testimonial-stars { color: var(--accent); letter-spacing: .14em; margin-bottom: .8em; }
+.testimonial-quote { font-family: var(--font-head); font-size: 1.1rem; line-height: 1.5; color: var(--ink-deep); margin-bottom: .9em; }
+.testimonial-meta { font-size: .86rem; color: var(--ink-soft); }
+
 /* ===== Visit ===== */
 .visit { overflow: hidden; }
 .visit-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .1; }
@@ -335,7 +342,7 @@ footer { background: var(--ink); color: rgba(250, 246, 238, .75); padding: 56px 
   .burger { display: flex; }
 
   section { padding: 64px 0; }
-  .team-grid, .why-grid, .combo-grid { grid-template-columns: 1fr; }
+  .team-grid, .why-grid, .combo-grid, .testimonial-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .booking-form { padding: 26px; }
   .hero-logo img { width: 110px; }
